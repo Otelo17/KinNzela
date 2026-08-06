@@ -17,20 +17,40 @@
     <main>
            <?php
             include 'includes/sidebar.php';
-            
             ?>
-        <div class="main-content">
-            <?php
-        include'includes/header.php';
-    
+           <div class="main-content">
+                <?php
+                include'includes/header.php';
+                ?>
+             <!-- Zone de la Carte (En bas) -->
+                <div id="map" class="map-container">
+                <!-- La carte Leaflet s'affichera ici automatiquement -->
+                </div>
 
-            ?>
-        <!-- Zone de la Carte (En bas) -->
-            <div id="map" style="flex-grow: 1; border-radius: 20px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02); overflow: hidden; z-index: 1;">
-            <!-- La carte Leaflet s'affichera ici automatiquement -->
-            </div>
-        </div>
-   
+           </div>
+                <!-- Panneau dynamique -->
+            <aside class="right-panel" id="rightPanel">
+
+                <div class="panel-header">
+
+                    <h3 id="panelTitle">
+                        Itinéraires recommandés
+                    </h3>
+
+                    <button id="closePanel">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+                <div class="panel-content" id="panelContent">
+
+                    <!-- Le contenu sera injecté ici -->
+
+                </div>
+
+            </aside>
+
     
     </main>
     <script>
@@ -53,6 +73,6 @@
   const upnMarker = L.marker([-4.3882, 15.2427]).addTo(map);
   upnMarker.bindPopup("<b>Université Pédagogique Nationale (UPN)</b><br>Votre position de départ.");
 </script>
-  
+  <script src="assets/js/panel.js"></script>
 </body>
 </html>

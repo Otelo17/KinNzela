@@ -9,16 +9,30 @@
     body {
       background-color: #f4f6fc; /* Fond gris clair de l'application */
       padding: 20px 0px ;
-      
+      display: flex;
+      flex-direction: column-reverse;
       
     }
+
     body main{
         display: flex;
         gap: 24px;
+        position: relative;
+    }
+
+    /* map Container */
+    .map-container {
+     flex-grow: 1; 
+     border-radius: 20px; 
+     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02); 
+     overflow: hidden; z-index: 1;
+     flex:1;
+     position:relative;
     }
     .main-content{
       display: flex;
       flex-direction: column;
+      height:calc(100vh - 90px);
       gap: 20px;
     }
 
@@ -94,6 +108,66 @@
       font-weight: 600;
     }
 
+    /* right sidebar */
+    .right-panel{
+    position: absolute;
+    top: 90px;       /* Marge en haut */
+    right: 0px;     /* Marge à droite pour détacher de la bordure */
+    width: 380px;    /* Largeur fixe comme sur la maquette */
+    
+    background-color: #ffffff;
+    border-left:1px solid #eee;
+
+    transition:.35s ease;
+    border-radius: 16px; /* Coins bien arrondis */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /* L'ombre qui donne l'effet de survol */
+    
+    /* Leaflet utilise des z-index élevés (souvent 400+), 
+       il faut s'assurer de passer au-dessus */
+    z-index: 1000;   
+
+    /* Permet de scroller à l'intérieur si beaucoup d'itinéraires */
+    max-height: calc(100% - 40px); /* 100% de la carte moins les marges top/bottom */
+    overflow-y: auto;
+
+    /* Esthétique interne */
+    display: flex;
+    flex-direction: column;
+    padding: 20px
+    }
+    .right-panel.closed{
+
+    width:0;
+
+    overflow:hidden;
+
+    border:none;
+
+   }
+   .panel-header{
+
+    height:70px;
+
+    display:flex;
+    flex-direction:row-reverse;
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:20px;
+
+    border-bottom:1px solid #eee;
+
+    }
+    .panel-content{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:20px;
+
+    }
     /* Swap Button */
     .swap-button {
       background: none;

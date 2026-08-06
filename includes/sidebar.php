@@ -16,6 +16,12 @@
     <!-- Menu de Navigation -->
     <nav>
       <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="#">
+            <i class="fa-gauge-high"></i>
+            <span>Tableau de bord </span>
+          </a>
+        </li>
         <li class="nav-item active">
           <a href="#">
             <i class="fa-regular fa-map"></i>
@@ -30,10 +36,23 @@
         </li>
         <li class="nav-item">
           <a href="#">
+            <i class="fa-location-crosshairs"></i>
+            <span>Traçage GPS</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#">
             <i class="fa-solid fa-bus"></i>
             <span>Arrêts & Transports</span>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="#">
+            <i class="fa-road"></i>
+            <span>Etat des routes</span>
+          </a>
+        </li>
+    
         <li class="nav-item">
           <a href="#">
             <i class="fa-solid fa-triangle-exclamation"></i>
@@ -52,12 +71,14 @@
             <span>Historique</span>
           </a>
         </li>
+        
         <li class="nav-item">
           <a href="#">
             <i class="fa-solid fa-gear"></i>
             <span>Paramètres</span>
           </a>
         </li>
+
       </ul>
     </nav>
 
