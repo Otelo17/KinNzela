@@ -11,13 +11,17 @@
       padding: 20px 0px ;
       display: flex;
       flex-direction: column-reverse;
-      
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
     body main{
         display: flex;
         gap: 24px;
         position: relative;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
     }
 
     /* map Container */
@@ -26,19 +30,28 @@
      border-radius: 20px; 
      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02); 
      overflow: hidden; z-index: 1;
-     flex:1;
+     
      position:relative;
+     
+    }
+    #map {
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
     }
     .main-content{
       display: flex;
       flex-direction: column;
-      height:calc(100vh - 90px);
+      height:100vh ;
       gap: 20px;
+      flex: 1;
+      min-width: 0;
     }
 
     /* Header Container */
     .app-header {
-      width: 1100px;
+      width: 100%;
+      max-width: 100%;
       background-color: #ffffff;
       border-radius: 16px;
       padding: 10px 24px;
@@ -46,6 +59,7 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      box-sizing: border-box;
     }
      
     .app-header input{
@@ -113,7 +127,7 @@
     position: absolute;
     top: 90px;       /* Marge en haut */
     right: 0px;     /* Marge à droite pour détacher de la bordure */
-    width: 380px;    /* Largeur fixe comme sur la maquette */
+    width: min(380px, calc(100vw - 40px));
     
     background-color: #ffffff;
     border-left:1px solid #eee;
@@ -315,6 +329,13 @@
       flex-direction: column;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
       height: fit-content;
+      transition: width 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .sidebar.collapsed {
+      width: 90px;
+      padding: 24px 12px;
     }
 
     /* Brand Header */
@@ -337,6 +358,14 @@
     .brand-logo {
       display: flex;
       flex-direction: column;
+      transition: opacity 0.2s ease;
+    }
+
+    .sidebar.collapsed .brand-logo {
+      opacity: 0;
+      visibility: hidden;
+      width: 0;
+      overflow: hidden;
     }
 
     .brand-name {
@@ -360,6 +389,12 @@
       flex-direction: column;
       gap: 6px;
       margin-bottom: 24px;
+    }
+
+    .sidebar.collapsed .nav-menu,
+    .sidebar.collapsed .promo-card,
+    .sidebar.collapsed .offline-box {
+      display: none;
     }
 
     .nav-item a {

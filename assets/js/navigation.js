@@ -1,0 +1,7 @@
+loadPanel(
+
+"Navigation",
+
+"navigation.html"
+
+);
